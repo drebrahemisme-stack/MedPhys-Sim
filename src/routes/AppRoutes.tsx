@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ROUTES } from '../lib/constants';
 import { PageWrapper } from '../components/layout/PageWrapper';
+import { ProtectedRoute, RoleGuard } from '../components/guards/AuthGuards';
 
 import Home from '../pages/Home';
 import Login from '../pages/auth/Login';
@@ -30,7 +31,13 @@ export function AppRoutes() {
 
       {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
       <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
-      <Route path={ROUTES.ADMIN} element={<PageWrapper><AdminDashboard /></PageWrapper>} />
+
+      {/* Protected Admin Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<RoleGuard allowedRoles={['admin']} />}>
+          <Route path={ROUTES.ADMIN} element={<PageWrapper><AdminDashboard /></PageWrapper>} />
+        </Route>
+      </Route>
 
       {/* Redirect لأي مسار غير معروف */}
       <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
