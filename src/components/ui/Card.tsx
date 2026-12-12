@@ -11,11 +11,14 @@ const padMap = { sm: 'p-4', md: 'p-6', lg: 'p-8' };
 export function Card({ padding = 'md', title, className, children, ...rest }: CardProps) {
   return (
     <div
-      className={cn('bg-surface-elevated border border-border shadow-sm', padMap[padding], className)}
-      style={{ borderRadius: '0.75rem' }}
+      className={cn(
+        'bg-card shadow-out rounded-soft transition-shadow duration-300',
+        padMap[padding], 
+        className
+      )}
       {...rest}
     >
-      {title && <h3 className="text-xl font-semibold mb-4">{title}</h3>}
+      {title && <h3 className="text-xl font-bold mb-4 text-text">{title}</h3>}
       {children}
     </div>
   );
