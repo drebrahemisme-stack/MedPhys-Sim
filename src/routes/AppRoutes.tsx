@@ -8,6 +8,7 @@ import Login from '../pages/auth/Login';
 import Register from '../pages/auth/Register';
 import Waiting from '../pages/auth/Waiting';
 import AdminDashboard from '../pages/admin/AdminDashboard';
+import DemoRoom from '../pages/demo/DemoRoom';
 
 export function AppRoutes() {
   return (
@@ -32,8 +33,12 @@ export function AppRoutes() {
       {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
       <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
 
-      {/* Protected Admin Routes */}
+      {/* Protected Routes (تتطلب تسجيل دخول) */}
       <Route element={<ProtectedRoute />}>
+        {/* Demo Route */}
+        <Route path={ROUTES.DEMO} element={<PageWrapper><DemoRoom /></PageWrapper>} />
+
+        {/* Admin Routes */}
         <Route element={<RoleGuard allowedRoles={['admin']} />}>
           <Route path={ROUTES.ADMIN} element={<PageWrapper><AdminDashboard /></PageWrapper>} />
         </Route>
