@@ -1,4 +1,3 @@
-// أسماء مجموعات البيانات (Collections) في قاعدة البيانات
 export const COLLECTIONS = {
   TENANTS: 'tenants',
   USER_TYPES: 'userTypes',
@@ -8,7 +7,6 @@ export const COLLECTIONS = {
   SYSTEM_SETTINGS: 'systemSettings',
 } as const;
 
-// مسارات الصفحات (Routes)
 export const ROUTES = {
   HOME: '/',
   LOGIN: '/login',
@@ -16,12 +14,11 @@ export const ROUTES = {
   WAITING: '/waiting',
   ADMIN: '/admin',
   ADMIN_REQUESTS: '/admin/requests',
+  DEMO: '/demo', // تمت الإضافة
 } as const;
 
-// معرف افتراضي للـ Tenant (بما إننا multi-tenant)
 export const DEFAULT_TENANT_ID = 'default-tenant';
 
-// الميزات المتاحة في الـ AccessGrant
 export const FEATURES = {
   GUIDED_MODE: 'guidedMode',
   ASSESSMENT_MODE: 'assessmentMode',
