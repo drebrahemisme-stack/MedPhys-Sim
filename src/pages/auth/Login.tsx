@@ -5,13 +5,23 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Form';
 import { ROUTES } from '../../lib/constants';
 import { cn } from '../../lib/cn';
+import { useAuth } from '../../contexts/AuthContext';
+import { useToast } from '../../contexts/ToastContext';
 
 export default function Login() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<'google' | 'email'>('google');
+  const { mockLogin } = useAuth();
+  const { showToast } = useToast();
+
+  const handleMockLogin = (role: 'admin' | 'trainee') => {
+    mockLogin(role);
+    showToast(`تم تسجيل الدخول بنجاح كـ ${role === 'admin' ? 'أدمن' : 'طالب'}`, 'success');
+    navigate(role === 'admin' ? ROUTES.ADMIN : ROUTES.HOME);
+  };
 
   return (
-    <div className="max-w-md mx-auto w-full mt-8 sm:mt-12 px-4">
+    <div className="max-w-md mx-auto w-full mt-8 sm:mt-12 px-4 pb-12">
       <Card padding="lg">
         <h2 className="text-2xl font-bold text-center mb-6 text-text">تسجيل الدخول</h2>
         
@@ -40,7 +50,7 @@ export default function Login() {
         {/* Google Tab */}
         {tab === 'google' && (
           <div className="space-y-4">
-            <Button size="lg" className="w-full" icon="🇬">
+            <Button size="lg" className="w-full" icon="🇬" onClick={() => showToast('سيتم ربط Google قريباً', 'info')}>
               الدخول باستخدام Google
             </Button>
           </div>
@@ -51,7 +61,7 @@ export default function Login() {
           <div className="space-y-4">
             <Input label="البريد الإلكتروني" type="email" placeholder="name@example.com" />
             <Input label="كلمة المرور" type="password" placeholder="••••••••" />
-            <Button size="lg" className="w-full mt-2">
+            <Button size="lg" className="w-full mt-2" onClick={() => showToast('سيتم ربط البريد قريباً', 'info')}>
               تسجيل الدخول
             </Button>
           </div>
@@ -61,10 +71,21 @@ export default function Login() {
           <Button kind="ghost" size="sm" onClick={() => navigate(ROUTES.REGISTER)}>
             ليس لديك حساب؟ أنشئ حساباً جديداً
           </Button>
-          <Button kind="secondary" size="sm" className="w-full">
-            تجربة الديمو (بدون حساب)
-          </Button>
         </div>
+
+        {/* Mock Login Section (للتجربة فقط) */}
+        <div className="mt-6 p-4 bg-bg shadow-in rounded-soft space-y-3">
+          <p className="text-xs font-bold text-dim text-center mb-2">وضع التجربة (بدون Firebase)</p>
+          <div className="flex gap-2">
+            <Button kind="secondary" size="sm" className="flex-1" onClick={() => handleMockLogin('trainee')}>
+              دخول كـ طالب
+            </Button>
+            <Button kind="secondary" size="sm" className="flex-1" onClick={() => handleMockLogin('admin')}>
+              دخول كـ أدمن
+            </Button>
+          </div>
+        </div>
+
       </Card>
     </div>
   );
