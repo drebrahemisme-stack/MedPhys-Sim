@@ -12,7 +12,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user } = useAuth();
 
   // بناء القائمة بناءً على صلاحيات اليوزر
-  const navLinks = [
+  const navLinks: { to: string; label: string; icon: string }[] = [
     { to: ROUTES.HOME, label: 'الرئيسية', icon: '🏠' },
   ];
 
