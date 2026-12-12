@@ -7,6 +7,7 @@ interface AuthContextData {
   loading: boolean;
   isAuthenticated: boolean;
   mockLogin: (role: UserRole) => void;
+  loginDemo: () => void;
   logout: () => void;
 }
 
@@ -18,7 +19,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const mockLogin = useCallback((role: UserRole) => {
     setLoading(true);
-    // محاكاة تأخير بسيط كأننا بنكلم سيرفر
     setTimeout(() => {
       setUser({
         id: 'mock-user-123',
@@ -28,6 +28,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         userTypeId: role === 'admin' ? 'expert' : 'student',
         role,
         registrationStatus: 'approved',
+        preferredMode: 'guided',
+        accessGrants: [],
+      });
+      setLoading(false);
+    }, 300);
+  }, []);
+
+  const loginDemo = useCallback(() => {
+    setLoading(true);
+    setTimeout(() => {
+      setUser({
+        id: 'demo-user-123',
+        tenantId: DEFAULT_TENANT_ID,
+        email: 'demo@medphys.sim',
+        authProvider: 'anonymous',
+        userTypeId: 'student',
+        role: 'trainee',
+        registrationStatus: 'demo',
         preferredMode: 'guided',
         accessGrants: [],
       });
@@ -46,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading, 
         isAuthenticated: !!user, 
         mockLogin, 
+        loginDemo,
         logout 
       }}
     >
