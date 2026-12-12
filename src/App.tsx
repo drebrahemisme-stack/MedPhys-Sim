@@ -1,20 +1,56 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from './components/ui/Button';
 import { Input, RadioGroup, Textarea } from './components/ui/Form';
 import { Card } from './components/ui/Card';
 import { Modal } from './components/ui/Overlay';
 import { Spinner, Toast } from './components/ui/Feedback';
 
+const THEMES = [
+  { id: '', name: 'Medical Blue' },
+  { id: 'rose', name: 'Rose' },
+  { id: 'dark', name: 'Dark' },
+  { id: 'mint', name: 'Mint' },
+  { id: 'lavender', name: 'Lavender' },
+];
+
 export default function App() {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState('student');
+  const [theme, setTheme] = useState('');
+
+  useEffect(() => {
+    if (theme) {
+      document.body.setAttribute('data-theme', theme);
+    } else {
+      document.body.removeAttribute('data-theme');
+    }
+  }, [theme]);
 
   return (
-    <main className="flex-1 p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-6">
-      <h1 className="text-3xl font-bold">MedPhys Sim — UI Primitives</h1>
+    <main className="flex-1 p-4 sm:p-6 max-w-4xl mx-auto w-full space-y-8 pb-20">
+      <header className="text-center space-y-2">
+        <h1 className="text-3xl font-bold text-text">MedPhys Sim — Soft UI</h1>
+        <p className="text-dim">Neumorphism Design System Demo</p>
+      </header>
+
+      {/* Theme Switcher */}
+      <Card title="Themes" padding="sm">
+        <div className="flex flex-wrap gap-3">
+          {THEMES.map((t) => (
+            <Button
+              key={t.id}
+              size="sm"
+              kind={theme === t.id ? 'primary' : 'secondary'}
+              onClick={() => setTheme(t.id)}
+            >
+              {t.name}
+            </Button>
+          ))}
+        </div>
+      </Card>
 
       <Card title="Buttons">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-4">
           <Button size="sm">Small</Button>
           <Button>Medium</Button>
           <Button size="lg">Large</Button>
@@ -25,11 +61,12 @@ export default function App() {
         </div>
       </Card>
 
-      <Card title="Form">
-        <div className="space-y-4">
-          <Input label="الاسم" placeholder="اسمك" helper="سيظهر للآخرين" />
-          <Input label="بريد" type="email" error="بريد غير صالح" />
-          <Textarea label="رسالة" placeholder="اكتب رسالتك..." />
+      <Card title="Form Elements">
+        <div className="space-y-6">
+          <Input label="الاسم" placeholder="اكتب اسمك هنا..." helper="سيظهر للآخرين" />
+          <Input label="بريد إلكتروني" type="email" error="بريد غير صالح" />
+          <Textarea label="رسالة" placeholder="اكتب رسالتك هنا..." />
+          
           <RadioGroup
             name="ut"
             label="نوع المستخدم"
@@ -44,23 +81,29 @@ export default function App() {
       </Card>
 
       <Card title="Feedback">
-        <div className="space-y-2">
-          <div className="flex gap-2 items-center">
+        <div className="space-y-4">
+          <div className="flex gap-4 items-center">
             <Spinner size="sm" />
             <Spinner />
             <Spinner size="lg" />
           </div>
-          <Toast type="success" message="نجح!" />
-          <Toast type="error" message="خطأ" />
-          <Toast type="info" message="معلومة" />
-          <Toast type="warning" message="تنبيه" />
+          <Toast type="success" message="تم الحفظ بنجاح!" />
+          <Toast type="error" message="حدث خطأ ما" />
+          <Toast type="info" message="معلومة جديدة" />
+          <Toast type="warning" message="تنبيه هام" />
         </div>
       </Card>
 
       <Card title="Modal">
         <Button onClick={() => setOpen(true)}>فتح المودال</Button>
-        <Modal open={open} onClose={() => setOpen(false)} title="مثال">
-          محتوى المودال
+        <Modal open={open} onClose={() => setOpen(false)} title="نافذة تجريبية">
+          <div className="space-y-4">
+            <p className="text-text">هذا محتوى داخل المودال بتصميم Soft UI.</p>
+            <div className="flex justify-end gap-2">
+              <Button kind="secondary" onClick={() => setOpen(false)}>إلغاء</Button>
+              <Button onClick={() => setOpen(false)}>موافق</Button>
+            </div>
+          </div>
         </Modal>
       </Card>
     </main>
