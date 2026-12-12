@@ -3,35 +3,67 @@
 @tailwind utilities;
 
 :root {
-  --bg: #ffffff;
-  --surface: #f8fafc;
-  --surface-elevated: #ffffff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --primary: #0ea5e9;
-  --primary-hover: #0284c7;
-  --on-primary: #ffffff;
-  --danger: #ef4444;
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --btn-radius: 0.5rem;
+  /* ── DEFAULT: Medical Blue ── */
+  --bg: #E0E5EC;
+  --card: #E0E5EC;
+  --text: #2d3561;
+  --dim: #7a8090;
+  --accent: #00d2d3;
+  --accent-glow: rgba(0, 210, 211, 0.6);
+  --border: transparent;
+  --input: #E0E5EC;
+  
+  /* ── Shadow System ── */
+  --shadow-light: #ffffff;
+  --shadow-dark: #b8bec8;
+  --shadow-out: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+  --shadow-in: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  --shadow-btn-out: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --shadow-btn-in: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+  
+  /* ── Pastel Risk Colors ── */
+  --c-safe: #a3d9a5; --c-slight: #fceb8a; --c-mild: #f8b878; --c-high: #eb8e8e; --c-empty: #d0d5e0;
+  
+  /* Radius for Soft UI */
+  --radius: 0.75rem;
 }
 
-[data-btn-style='pill'] { --btn-radius: 9999px; }
-[data-btn-style='rounded'] { --btn-radius: 0.5rem; }
-[data-btn-style='sharp'] { --btn-radius: 0.125rem; }
+[data-theme="rose"] {
+  --bg: #F0E6E8; --card: #F0E6E8; --text: #613545; --dim: #9b7b85;
+  --accent: #ff7b9c; --accent-glow: rgba(255, 123, 156, 0.6);
+  --shadow-light: #ffffff; --shadow-dark: #d8c8cb; --c-empty: #e6d0d5;
+}
+
+[data-theme="dark"] {
+  --bg: #1E1E2E; --card: #1E1E2E; --text: #E0E5F8; --dim: #7a80a0;
+  --accent: #4FD1C5; --accent-glow: rgba(79, 209, 197, 0.6);
+  --shadow-light: #2A2A3E; --shadow-dark: #12121E;
+  --c-safe: #2f6b4a; --c-slight: #8c8236; --c-mild: #a6662e; --c-high: #8c4040; --c-empty: #2d2d40;
+}
+
+[data-theme="mint"] {
+  --bg: #E8F0EA; --card: #E8F0EA; --text: #2D4A36; --dim: #7b9684;
+  --accent: #34d399; --accent-glow: rgba(52, 211, 153, 0.6);
+  --shadow-light: #ffffff; --shadow-dark: #c5d2c8; --c-empty: #d5e5da;
+}
+
+[data-theme="lavender"] {
+  --bg: #EAE6F0; --card: #EAE6F0; --text: #3D2D4A; --dim: #8e7f9e;
+  --accent: #a78bfa; --accent-glow: rgba(167, 139, 250, 0.6);
+  --shadow-light: #ffffff; --shadow-dark: #c9c2d6; --c-empty: #dcd5e6;
+}
 
 @layer base {
-  * { @apply border-border; }
   html, body { @apply h-full; }
   body {
-    @apply bg-bg text-text font-sans antialiased;
-    font-feature-settings: 'kern';
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
   #root { @apply min-h-full flex flex-col; }
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
