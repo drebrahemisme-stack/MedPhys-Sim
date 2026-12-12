@@ -19,11 +19,11 @@ export interface ToastItem {
   message: string;
 }
 
-const toastColor: Record<ToastType, string> = {
-  success: 'border-success text-success',
-  error: 'border-danger text-danger',
-  warning: 'border-warning text-warning',
-  info: 'border-primary text-primary',
+const toastBorder: Record<ToastType, string> = {
+  success: 'border-safe',
+  error: 'border-high',
+  warning: 'border-mild',
+  info: 'border-accent',
 };
 
 export function Toast({ type, message }: Omit<ToastItem, 'id'>) {
@@ -31,13 +31,13 @@ export function Toast({ type, message }: Omit<ToastItem, 'id'>) {
     <div
       role="alert"
       className={cn(
-        'w-full sm:w-80 min-h-12 px-4 py-3 bg-surface-elevated shadow-lg',
+        'w-full sm:w-80 min-h-12 px-4 py-3 bg-bg shadow-out',
         'border-s-4 flex items-center gap-3',
-        toastColor[type]
+        toastBorder[type]
       )}
-      style={{ borderRadius: 'var(--btn-radius)' }}
+      style={{ borderRadius: 'var(--radius)' }}
     >
-      <span className="text-sm font-medium flex-1">{message}</span>
+      <span className="text-sm font-bold flex-1 text-text">{message}</span>
     </div>
   );
 }
