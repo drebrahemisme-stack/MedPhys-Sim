@@ -19,10 +19,10 @@ const sizeMap: Record<Size, string> = {
 };
 
 const kindMap: Record<Kind, string> = {
-  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: 'bg-surface text-text border border-border hover:bg-surface-elevated',
-  ghost: 'bg-transparent text-text hover:bg-surface',
-  danger: 'bg-danger text-white hover:opacity-90',
+  primary: 'text-accent hover:text-accent/80',
+  secondary: 'text-text hover:text-dim',
+  ghost: 'bg-transparent shadow-none text-dim hover:text-text hover:shadow-out hover:bg-bg',
+  danger: 'text-high hover:text-high/80',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -31,14 +31,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-medium select-none',
-        'transition-all duration-150 ease-out',
-        'active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
+        'inline-flex items-center justify-center font-bold select-none',
+        'bg-bg rounded-soft transition-all duration-200 ease-out',
+        'active:shadow-btn-in active:scale-[0.98]',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 disabled:shadow-none',
+        kind !== 'ghost' && 'shadow-btn-out',
         sizeMap[size],
         kindMap[kind],
         className
       )}
-      style={{ borderRadius: 'var(--btn-radius)' }}
       {...rest}
     >
       {loading ? <Spinner size="sm" /> : icon}
