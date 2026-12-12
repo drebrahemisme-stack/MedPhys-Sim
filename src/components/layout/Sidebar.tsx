@@ -1,19 +1,29 @@
 import { NavLink } from 'react-router-dom';
 import { ROUTES } from '../../lib/constants';
 import { cn } from '../../lib/cn';
+import { useAuth } from '../../contexts/AuthContext';
 
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const navLinks = [
-  { to: ROUTES.HOME, label: 'الرئيسية', icon: '🏠' },
-  { to: ROUTES.ADMIN, label: 'لوحة التحكم', icon: '⚙️' },
-  { to: ROUTES.LOGIN, label: 'تسجيل الدخول', icon: '🔑' },
-];
-
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
+  const { user } = useAuth();
+
+  // بناء القائمة بناءً على صلاحيات اليوزر
+  const navLinks = [
+    { to: ROUTES.HOME, label: 'الرئيسية', icon: '🏠' },
+  ];
+
+  if (user?.role === 'admin') {
+    navLinks.push({ to: ROUTES.ADMIN, label: 'لوحة التحكم', icon: '⚙️' });
+  }
+
+  if (!user) {
+    navLinks.push({ to: ROUTES.LOGIN, label: 'تسجيل الدخول', icon: '🔑' });
+  }
+
   return (
     <>
       {/* Mobile Backdrop */}
