@@ -28,26 +28,33 @@ export function Modal({ open, onClose, title, size = 'md', children }: ModalProp
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+      {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50"
+        className="absolute inset-0 bg-text/20 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
+      
+      {/* Modal Content */}
       <div
         role="dialog"
         aria-modal="true"
         className={cn(
-          'relative w-full bg-surface-elevated border border-border shadow-2xl',
+          'relative w-full bg-card shadow-out rounded-soft flex flex-col',
+          'max-h-[90vh] overflow-hidden',
           sizeMap[size]
         )}
-        style={{ borderRadius: '0.75rem' }}
       >
-        <div className="flex items-center justify-between p-4 border-b border-border">
-          {title && <h2 className="text-lg font-semibold">{title}</h2>}
-          <Button kind="ghost" size="sm" onClick={onClose} aria-label="إغلاق">✕</Button>
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-bg/50">
+          {title && <h2 className="text-lg font-bold text-text">{title}</h2>}
+          <Button kind="ghost" size="sm" onClick={onClose} aria-label="إغلاق" className="!px-3 !h-8">
+            ✕
+          </Button>
         </div>
-        <div className="p-4">{children}</div>
+        <div className="p-4 sm:p-6 overflow-y-auto">
+          {children}
+        </div>
       </div>
     </div>,
     document.body
