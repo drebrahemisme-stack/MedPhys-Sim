@@ -1,0 +1,39 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { ROUTES } from '../lib/constants';
+import { PageWrapper } from '../components/layout/PageWrapper';
+
+import Home from '../pages/Home';
+import Login from '../pages/auth/Login';
+import Register from '../pages/auth/Register';
+import Waiting from '../pages/auth/Waiting';
+import AdminDashboard from '../pages/admin/AdminDashboard';
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      {/* Auth Routes (بدون قائمة جانبية) */}
+      <Route path={ROUTES.LOGIN} element={
+        <div className="min-h-screen bg-bg text-text flex flex-col">
+          <Login />
+        </div>
+      } />
+      <Route path={ROUTES.REGISTER} element={
+        <div className="min-h-screen bg-bg text-text flex flex-col">
+          <Register />
+        </div>
+      } />
+      <Route path={ROUTES.WAITING} element={
+        <div className="min-h-screen bg-bg text-text flex flex-col">
+          <Waiting />
+        </div>
+      } />
+
+      {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
+      <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
+      <Route path={ROUTES.ADMIN} element={<PageWrapper><AdminDashboard /></PageWrapper>} />
+
+      {/* Redirect لأي مسار غير معروف */}
+      <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
+    </Routes>
+  );
+}
