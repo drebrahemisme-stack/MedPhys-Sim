@@ -11,13 +11,19 @@ import { useToast } from '../../contexts/ToastContext';
 export default function Login() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<'google' | 'email'>('google');
-  const { mockLogin } = useAuth();
+  const { mockLogin, loginDemo } = useAuth();
   const { showToast } = useToast();
 
   const handleMockLogin = (role: 'admin' | 'trainee') => {
     mockLogin(role);
     showToast(`تم تسجيل الدخول بنجاح كـ ${role === 'admin' ? 'أدمن' : 'طالب'}`, 'success');
     navigate(role === 'admin' ? ROUTES.ADMIN : ROUTES.HOME);
+  };
+
+  const handleDemoLogin = () => {
+    loginDemo();
+    showToast('مرحباً بك في وضع الديمو', 'info');
+    navigate(ROUTES.DEMO);
   };
 
   return (
@@ -73,17 +79,22 @@ export default function Login() {
           </Button>
         </div>
 
-        {/* Mock Login Section (للتجربة فقط) */}
-        <div className="mt-6 p-4 bg-bg shadow-in rounded-soft space-y-3">
-          <p className="text-xs font-bold text-dim text-center mb-2">وضع التجربة (بدون Firebase)</p>
+        {/* Mock & Demo Section */}
+        <div className="mt-6 p-4 bg-bg shadow-in rounded-soft space-y-4">
+          <p className="text-xs font-bold text-dim text-center">وضع التجربة (بدون Firebase)</p>
+          
           <div className="flex gap-2">
             <Button kind="secondary" size="sm" className="flex-1" onClick={() => handleMockLogin('trainee')}>
-              دخول كـ طالب
+              طالب
             </Button>
             <Button kind="secondary" size="sm" className="flex-1" onClick={() => handleMockLogin('admin')}>
-              دخول كـ أدمن
+              أدمن
             </Button>
           </div>
+
+          <Button kind="ghost" size="sm" className="w-full border border-dashed border-dim/30" onClick={handleDemoLogin}>
+            تجربة الديمو (زائر)
+          </Button>
         </div>
 
       </Card>
