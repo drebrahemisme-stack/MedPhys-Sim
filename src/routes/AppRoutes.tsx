@@ -6,6 +6,7 @@ import Home from '../pages/Home';
 import Login from '../pages/auth/Login';
 import Register from '../pages/auth/Register';
 import Waiting from '../pages/auth/Waiting';
+import AdminDashboard from '../pages/admin/AdminDashboard';
 
 export function AppRoutes() {
   return (
@@ -27,8 +28,9 @@ export function AppRoutes() {
         </div>
       } />
 
-      {/* Main App Routes */}
+      {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
       <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
+      <Route path={ROUTES.ADMIN} element={<PageWrapper><AdminDashboard /></PageWrapper>} />
 
       {/* Redirect لأي مسار غير معروف */}
       <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
