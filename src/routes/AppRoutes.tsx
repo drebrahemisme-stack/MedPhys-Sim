@@ -34,14 +34,10 @@ export function AppRoutes() {
       {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
       <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
 
-      {/* CT Device Room — مفتوح للجميع حالياً (Demo phase) */}
-      <Route
-        path="/devices/ct"
-        element={<PageWrapper><CTRoom /></PageWrapper>}
-      />
-
       {/* Protected Routes (تتطلب تسجيل دخول) */}
       <Route element={<ProtectedRoute />}>
+        <Route path="/devices/ct" element={<PageWrapper><CTRoom /></PageWrapper>} />
+
         {/* Demo Route */}
         <Route path={ROUTES.DEMO} element={<PageWrapper><DemoRoom /></PageWrapper>} />
 
