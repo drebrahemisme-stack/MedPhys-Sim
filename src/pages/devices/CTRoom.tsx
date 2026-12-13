@@ -1,139 +1,72 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
-import Hotspot from '../../components/ct/Hotspot';
-import PartDetail from '../../components/ct/PartDetail';
-import { MOCK_CT_DEVICE } from '../../lib/mockDb';
+import { Button } from '../../components/ui/Button';
+import { Hotspot } from '../../components/ct/Hotspot';
+import { PartDetail } from '../../components/ct/PartDetail';
+import { MOCK_CT_DEVICE, CTPart } from '../../lib/mockDb';
+import { ROUTES } from '../../lib/constants';
 
 export default function CTRoom() {
   const navigate = useNavigate();
-  const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
-
-  const selectedPart = selectedPartId
-    ? MOCK_CT_DEVICE.parts.find((p) => p.id === selectedPartId) ?? null
-    : null;
+  const [selectedPart, setSelectedPart] = useState<CTPart | null>(null);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-4 mt-4">
-      {/* ═══ Header ═══ */}
-      <Card padding="md">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h1 className="text-lg font-bold text-text truncate">
-              {MOCK_CT_DEVICE.name}
-            </h1>
-            <p className="text-xs text-dim mt-0.5">
-              {MOCK_CT_DEVICE.manufacturer} · {MOCK_CT_DEVICE.model}
-            </p>
+    <div className="max-w-6xl mx-auto w-full mt-4 sm:mt-8 space-y-6">
+      
+      {/* Header & Back Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-text">{MOCK_CT_DEVICE.name}</h1>
+          <p className="text-dim text-sm">{MOCK_CT_DEVICE.model}</p>
+        </div>
+        <Button kind="secondary" size="sm" onClick={() => navigate(ROUTES.HOME)} className="self-start sm:self-auto">
+          العودة للأجهزة
+        </Button>
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        {/* Interactive Image Area */}
+        <Card className="lg:col-span-2 relative aspect-video bg-bg shadow-in rounded-soft overflow-hidden p-0 border-0">
+          
+          {/* SVG Mockup for CT Scanner */}
+          <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full text-dim/20" preserveAspectRatio="none">
+            {/* Gantry (Ring) */}
+            <circle cx="40" cy="50" r="25" fill="currentColor" stroke="#a0aec0" strokeWidth="2" />
+            <circle cx="40" cy="50" r="15" fill="#e2e8f0" />
+            {/* Patient Table */}
+            <rect x="35" y="70" width="50" height="8" rx="4" fill="currentColor" stroke="#a0aec0" strokeWidth="2" />
+            {/* Base */}
+            <rect x="20" y="85" width="60" height="10" rx="2" fill="currentColor" />
+          </svg>
+
+          {/* Hotspots Layer */}
+          <div className="absolute inset-0">
+            {MOCK_CT_DEVICE.parts.map((part) => (
+              <Hotspot
+                key={part.id}
+                x={part.x}
+                y={part.y}
+                label={part.name}
+                isActive={selectedPart?.id === part.id}
+                onClick={() => setSelectedPart(part)}
+              />
+            ))}
           </div>
-          <Button kind="ghost" size="sm" onClick={() => navigate('/')}>
-            ← رجوع
-          </Button>
-        </div>
-        <p className="text-sm text-dim mt-3 leading-relaxed">
-          {MOCK_CT_DEVICE.description}
-        </p>
-      </Card>
 
-      {/* ═══ Main grid ═══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-        {/* الجهاز */}
-        <div className="lg:col-span-3">
-          <Card padding="md">
-            <div className="relative w-full max-w-md mx-auto aspect-square rounded-soft bg-bg shadow-in overflow-hidden">
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="xMidYMid meet"
-                className="absolute inset-0 w-full h-full"
-                aria-hidden="true"
-              >
-                {/* Gantry — outer ring */}
-                <circle
-                  cx="50"
-                  cy="40"
-                  r="28"
-                  className="fill-bg stroke-dim"
-                  strokeWidth="1.5"
-                />
-                {/* Inner bore */}
-                <circle
-                  cx="50"
-                  cy="40"
-                  r="16"
-                  className="fill-bg stroke-dim"
-                  strokeWidth="1"
-                />
-                {/* Patient table */}
-                <rect
-                  x="5"
-                  y="76"
-                  width="50"
-                  height="6"
-                  rx="3"
-                  className="fill-bg stroke-dim"
-                  strokeWidth="1.5"
-                />
-                {/* X-ray tube */}
-                <circle cx="64" cy="36" r="3.5" className="fill-accent" />
-                {/* Detector arc */}
-                <path
-                  d="M 36 34 A 16 16 0 0 1 36 50"
-                  className="fill-none stroke-accent"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                {/* Generator */}
-                <rect
-                  x="82"
-                  y="22"
-                  width="14"
-                  height="10"
-                  rx="2"
-                  className="fill-bg stroke-dim"
-                  strokeWidth="1.5"
-                />
-                {/* Console */}
-                <rect
-                  x="82"
-                  y="66"
-                  width="14"
-                  height="10"
-                  rx="2"
-                  className="fill-bg stroke-dim"
-                  strokeWidth="1.5"
-                />
-              </svg>
+          {/* Hint Overlay */}
+          <div className="absolute bottom-4 left-4 bg-text/50 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full pointer-events-none">
+            اضغط على النقاط للتفاعل
+          </div>
+        </Card>
 
-              {/* Hotspots */}
-              {MOCK_CT_DEVICE.parts.map((part) => (
-                <Hotspot
-                  key={part.id}
-                  x={part.x}
-                  y={part.y}
-                  label={part.shortName}
-                  active={selectedPartId === part.id}
-                  onClick={() =>
-                    setSelectedPartId(
-                      selectedPartId === part.id ? null : part.id
-                    )
-                  }
-                />
-              ))}
-            </div>
-            <p className="text-xs text-dim mt-3 text-center">
-              اضغط على أي نقطة لعرض تفاصيل الجزء
-            </p>
-          </Card>
+        {/* Details Panel */}
+        <div className="lg:col-span-1 h-full min-h-[300px]">
+          <PartDetail part={selectedPart} />
         </div>
 
-        {/* تفاصيل الجزء */}
-        <div className="lg:col-span-2">
-          <PartDetail
-            part={selectedPart}
-            onClose={() => setSelectedPartId(null)}
-          />
-        </div>
       </div>
     </div>
   );
