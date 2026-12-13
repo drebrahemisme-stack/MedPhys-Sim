@@ -1,4 +1,4 @@
-import Card from '../ui/Card';
+import { Card } from '../ui/Card';
 import type { CTPart } from '../../lib/mockDb';
 
 export interface PartDetailProps {
