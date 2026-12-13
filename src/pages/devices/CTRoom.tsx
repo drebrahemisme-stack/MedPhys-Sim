@@ -14,15 +14,20 @@ export default function CTRoom() {
   return (
     <div className="max-w-6xl mx-auto w-full mt-4 sm:mt-8 space-y-6">
       
-      {/* Header & Back Button */}
+      {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-text">{MOCK_CT_DEVICE.name}</h1>
           <p className="text-dim text-sm">{MOCK_CT_DEVICE.model}</p>
         </div>
-        <Button kind="secondary" size="sm" onClick={() => navigate(ROUTES.HOME)} className="self-start sm:self-auto">
-          العودة للأجهزة
-        </Button>
+        <div className="flex gap-2 self-start sm:self-auto">
+          <Button kind="primary" size="sm" onClick={() => navigate('/devices/ct/alignment')}>
+            دخول غرفة المعايرة
+          </Button>
+          <Button kind="secondary" size="sm" onClick={() => navigate(ROUTES.HOME)}>
+            العودة للأجهزة
+          </Button>
+        </div>
       </div>
 
       {/* Main Content Grid */}
