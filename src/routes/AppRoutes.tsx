@@ -10,6 +10,7 @@ import Waiting from '../pages/auth/Waiting';
 import AdminDashboard from '../pages/admin/AdminDashboard';
 import DemoRoom from '../pages/demo/DemoRoom';
 import CTRoom from '../pages/devices/CTRoom';
+import AlignmentRoom from '../pages/devices/AlignmentRoom';
 
 export function AppRoutes() {
   return (
@@ -36,7 +37,9 @@ export function AppRoutes() {
 
       {/* Protected Routes (تتطلب تسجيل دخول) */}
       <Route element={<ProtectedRoute />}>
+        {/* CT Routes */}
         <Route path="/devices/ct" element={<PageWrapper><CTRoom /></PageWrapper>} />
+        <Route path="/devices/ct/alignment" element={<PageWrapper><AlignmentRoom /></PageWrapper>} />
 
         {/* Demo Route */}
         <Route path={ROUTES.DEMO} element={<PageWrapper><DemoRoom /></PageWrapper>} />
