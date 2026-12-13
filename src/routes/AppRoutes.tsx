@@ -9,6 +9,7 @@ import Register from '../pages/auth/Register';
 import Waiting from '../pages/auth/Waiting';
 import AdminDashboard from '../pages/admin/AdminDashboard';
 import DemoRoom from '../pages/demo/DemoRoom';
+import CTRoom from '../pages/devices/CTRoom';
 
 export function AppRoutes() {
   return (
@@ -32,6 +33,12 @@ export function AppRoutes() {
 
       {/* Main App Routes (مع القائمة الجانبية والهيدر) */}
       <Route path={ROUTES.HOME} element={<PageWrapper><Home /></PageWrapper>} />
+
+      {/* CT Device Room — مفتوح للجميع حالياً (Demo phase) */}
+      <Route
+        path="/devices/ct"
+        element={<PageWrapper><CTRoom /></PageWrapper>}
+      />
 
       {/* Protected Routes (تتطلب تسجيل دخول) */}
       <Route element={<ProtectedRoute />}>
